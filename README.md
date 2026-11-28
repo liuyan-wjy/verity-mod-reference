@@ -1,93 +1,41 @@
 # Verity Mod for Minecraft: Java, Bedrock, Download, and Safety Reference
 
-> Last reviewed: July 20, 2026
+> Last reviewed: November 28, 2026
 
-Verity is a Minecraft horror-companion concept associated with videos by ThatMob. The playable projects people find in search results are adaptations for Minecraft Java Edition and Bedrock Edition. They are not one interchangeable download: each project has its own maintainer, Project ID, supported game version, setup process, and AI connection method.
+Verity is a Minecraft horror-companion concept associated with videos by ThatMob. The playable projects people find in search results are separate adaptations for Minecraft Java Edition and Bedrock Edition. Each project has its own maintainer, CurseForge/Modrinth Project ID, supported game version, setup process, and AI connection method.
 
-This page is an independent reference. It does not host mod files, does not ask for API keys, and is not affiliated with Mojang, Microsoft, CurseForge, ThatMob, or the project maintainers.
+This repository is an independent reference maintained alongside **[Verity Mod Guide (veritymod.org)](https://veritymod.org/)** and the open-source **[Verity Mod Static Inspector](https://github.com/liuyan-wjy/verity-mod-static-inspector)**. It does not host mod files, never asks for API keys, and is not affiliated with Mojang, Microsoft, CurseForge, Modrinth, ThatMob, or the project maintainers.
 
 ## Quick answer
 
-If you want to play Verity, first choose your Minecraft edition:
+Choose your Minecraft edition first:
 
-- **Java Edition:** start with **Verity JE** for Minecraft 1.20.1 with Forge. Its maintainer currently lists version 5.7.3 as the main release.
-- **Bedrock Edition:** there are at least two separately maintained projects with similar names. Compare the author and Project ID before installing either one.
-- **Minecraft 1.21.1 Java:** the Verity JE maintainer still lists a NeoForge build, but describes that branch as deprecated and buggy. Do not assume the newest Minecraft version is the best-supported Verity version.
+- **Java Edition (Forge 1.20.1):** **Verity JE `6.0.0` stable** (released October 23, 2026) is the final main release, replacing 5.7.4. It adds direct local Ollama support (`http://127.0.0.1:11434`, no LiteLLM needed) and a reworked AI menu. Note: default `AI Provider` is `OPENAI`, so Groq users must switch to `GROQ`.
+- **Java Edition (NeoForge 1.21.1):** `3.4.1` remains a legacy branch; keep it in a separate NeoForge profile.
+- **Bedrock / PE:** Two separate projects exist with different setup flows and game build targets (**Utlover65 `4.24`** for `26.50`, and **PnTMC `4.0.0`** with a `26.60` build + local Python helper). Never mix their instructions.
 
-## Which Verity project should I use?
+## Maintained Verity projects
 
-| Edition | Project and maintainer | Project ID | Current listed build | What to know |
+| Edition | Project and maintainer | Project ID | Current checked release | Key requirements & notes |
 | --- | --- | ---: | --- | --- |
-| Java | [Verity JE by VarmiteYT](https://www.curseforge.com/minecraft/mc-mods/verity-je) | `1591438` | `5.7.3` for Minecraft 1.20.1 Forge | The maintainer's current main release and the clearest starting point for Java players. |
-| Java | [Verity JE by VarmiteYT](https://www.curseforge.com/minecraft/mc-mods/verity-je) | `1591438` | `3.4.1` for Minecraft 1.21.1 NeoForge | Listed by the maintainer as a deprecated branch with known bugs. |
-| Bedrock | [Verity BE by Undertaletalelover](https://www.curseforge.com/minecraft-bedrock/addons/verity-be) | `1574632` | `1.0.8` for Bedrock 26.30 | Requires the project's own setup flow, including Beta APIs and its documented connection command. |
-| Bedrock | [Verity - Bedrock Edition by PnTMC](https://www.curseforge.com/minecraft-bedrock/addons/verity-bedrock-edition) | `1575941` | `2.1.0` for Bedrock 26.30 | A different adaptation with different behavior and requirements. Do not mix its instructions with Verity BE. |
+| Java | [Verity JE by VarmiteYT](https://www.curseforge.com/minecraft/mc-mods/verity-je) ([Modrinth](https://modrinth.com/mod/verity-je-official)) | `1591438` | `6.0.0` (Forge 1.20.1) | Forge `[47,)`, GeckoLib `[4.4,)`, YACL v3 `[3.6,)` (client). SHA-256 verified via static inspection (`f76f641f…b7d0`). |
+| Java (Legacy) | [Verity JE by VarmiteYT](https://www.curseforge.com/minecraft/mc-mods/verity-je) | `1591438` | `3.4.1` (NeoForge 1.21.1) | Legacy branch; use a separate profile. |
+| Bedrock / PE | [Verity - Bedrock Edition by PnTMC](https://www.curseforge.com/minecraft-bedrock/addons/verity-bedrock-edition) | `1575941` | `4.0.0` (Bedrock `26.60` / `26.50`) | Beta APIs, cheats, WebSockets, and PnTMC's local helper (`v4.0.3`). |
+| Bedrock / PE | [Verity BE (Official) by Utlover65](https://www.curseforge.com/minecraft-bedrock/addons/verity-be) | `1574632` | `4.24` (Bedrock `26.50`) | Beta APIs, cheats, and project-page connection flow. |
 
-Version listings can change after this page is reviewed. Treat the linked project page as the final source for its latest files, dependencies, and supported game builds.
+## Free browser-only diagnostic & setup tools
 
-## Download without confusing same-name projects
+All tools run locally in your browser (zero server upload, automatic API key redaction):
 
-Use the project page, not a search-result mirror or a reposted file. Before downloading, verify all four identity markers:
+- **[6.0.0 / 5.7.4 Config Checklist Builder](https://veritymod.org/groq-api-key-setup/#verity-je-600--574-setup-checklist-builder)** — exact in-game values for Groq, Ollama, or OpenAI.
+- **[Local Error & Log Diagnoser](https://veritymod.org/not-working/#instant-local-error--log-diagnoser)** — matches `401`, `429`, `34323`, Ollama `11434`, and Forge Exit Code 1 locally.
+- **[Bedrock Command & `.env` Setup Generator](https://veritymod.org/bedrock-edition/#bedrock-setup--command-generator)** — separates Utlover65 vs PnTMC workflows cleanly.
+- **[Groq Free-Tier Rate-Limit Calculator](https://veritymod.org/groq-api-key-setup/#how-many-messages-can-you-send)** — translates RPM/TPM/RPD into realistic play sessions.
+- **[Ollama RAM & VRAM Budget Calculator](https://veritymod.org/ollama-setup/#will-a-model-fit-alongside-minecraft)** — matches the 7 built-in 6.0.0 Ollama models (`granite4:micro` through `qwen3.5:9b`) to your GPU/RAM.
 
-1. **Edition:** Java mod or Bedrock add-on.
-2. **Author:** the maintainer name shown in the table above.
-3. **Project ID:** this is more reliable than a familiar title or thumbnail.
-4. **Game version and loader:** a Java Forge build cannot be used as a Bedrock add-on, and a NeoForge build should not be placed in a Forge instance.
+## Full guides & multilingual editions
 
-A website using the words "Verity Mod" is not automatically the maintainer's download source. Avoid shortened links, repackaged archives, and pages that hide the author or Project ID. This repository deliberately links to project pages rather than individual files so you can inspect the current release information before downloading.
-
-## Java Edition setup overview
-
-The current Verity JE project page centers on Minecraft 1.20.1 with Forge. A practical setup order is:
-
-1. Create a clean Minecraft 1.20.1 Forge profile.
-2. Read the dependency list on the Verity JE project page and install matching 1.20.1 Forge builds.
-3. Add Verity JE to that profile and launch once before adding unrelated mods.
-4. Configure the AI provider described by the maintainer: Groq for a hosted connection or Ollama for a local setup.
-5. Keep API keys in the local configuration expected by the mod. Never paste a private key into an unrelated guide, form, comment, or Discord message.
-
-Verity JE may load correctly while still being unable to answer. Loading the character and connecting the AI provider are separate stages, so an unresponsive character does not always mean the mod installation failed.
-
-## Bedrock Edition setup overview
-
-Bedrock projects use add-on packs rather than Java mod loaders. Confirm that both required packs are active for the world, use a Bedrock version listed by the chosen project, and enable only the experimental options documented by that maintainer.
-
-The two Bedrock projects above are not alternate file names for one package. For example, Undertaletalelover's Verity BE documents a connection command and explains that a persistent three-dot response can indicate a connection or backend problem. PnTMC's project describes a different nearby-chat interaction, including calling Verity while the item is in your inventory. Apply troubleshooting instructions only to the matching Project ID.
-
-Both projects warn, directly or through their setup requirements, that AI features need more than simply importing a pack. Read the project description before creating a long-term world, and test first in a separate world that you can safely replace.
-
-## Common problems
-
-### Java crashes before the title screen
-
-Check Minecraft version, Forge versus NeoForge, Java runtime, and every required dependency. Test Verity in a clean profile before assuming it conflicts with a specific modpack.
-
-### Verity appears but does not respond
-
-The game-side installation may be working while Groq or Ollama is not configured or reachable. Recheck the provider choice, local configuration, network access, and the maintainer's current setup instructions. Do not expose your API key while asking for help.
-
-### Bedrock Verity does not appear
-
-Confirm the behavior and resource packs are both active, the world uses a supported Bedrock release, and the required experimental settings are enabled. Then make sure you followed the instructions for the correct author and Project ID.
-
-### A download page disappeared or looks different
-
-Search results and project slugs can change. Re-identify the project by author, Project ID, supported version, and release history. Claims about removals, malware, or ownership should be treated as unconfirmed unless the maintainer or platform provides evidence.
-
-## Full guides
-
-The companion website expands each task into a dedicated walkthrough:
-
-- [Choose a verified download path](https://veritymod.org/download/)
-- [Install Verity JE for Java Edition](https://veritymod.org/java-edition/)
-- [Set up Verity for Bedrock Edition](https://veritymod.org/bedrock-edition/)
-- [Troubleshoot a missing or unresponsive Verity](https://veritymod.org/not-working/)
-- [Check project identity and download safety](https://veritymod.org/is-verity-mod-safe/)
-
-## Primary sources
-
-- [Verity JE project page](https://www.curseforge.com/minecraft/mc-mods/verity-je), maintained by VarmiteYT
-- [Verity BE project page](https://www.curseforge.com/minecraft-bedrock/addons/verity-be), maintained by Undertaletalelover
-- [Verity - Bedrock Edition project page](https://www.curseforge.com/minecraft-bedrock/addons/verity-bedrock-edition), maintained by PnTMC
-
-This reference records what those pages showed on the review date above. Recheck the source pages before changing Minecraft versions, mod loaders, dependencies, or AI providers.
+- [Download & project ID guide](https://veritymod.org/download/) · [Safety & SHA-256 verification](https://veritymod.org/is-verity-mod-safe/)
+- [Java Edition setup](https://veritymod.org/java-edition/) · [Bedrock / PE setup](https://veritymod.org/bedrock-edition/) · [Android Termux guide](https://veritymod.org/verity-mod-android-setup/)
+- [Exact Error Message Lookup](https://veritymod.org/verity-mod-error-messages/) · [Ollama local AI guide](https://veritymod.org/ollama-setup/) · [Groq API key guide](https://veritymod.org/groq-api-key-setup/)
+- Localized guides: [Español](https://veritymod.org/es/verity-mod/) · [Русский](https://veritymod.org/ru/verity-mod/) · [Português](https://veritymod.org/pt-br/verity-mod/) · [Türkçe](https://veritymod.org/tr/verity-mod/) · [简体中文](https://veritymod.org/zh/verity-mod/) · [Deutsch](https://veritymod.org/de/verity-mod/) · [日本語](https://veritymod.org/ja/verity-mod/) · [한국어](https://veritymod.org/ko/verity-mod/)
