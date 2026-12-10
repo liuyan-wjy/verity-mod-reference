@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="canonical" href="https://liuyan-wjy.github.io/verity-mod-reference/">
   <title>Verity Mod Technical Reference — Java 6.0.0 &amp; Bedrock 26.60 Matrix</title>
   <meta name="description" content="Open-source MIT reference matrix for Minecraft Verity Mod (Java Forge 1.20.1 v6.0.0 and Bedrock 26.60/26.50): port diagnostics, chat/voice triggers, Android Termux bridge, and multilingual docs." />
   <style>
@@ -21,6 +22,7 @@
     .card { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 1rem 1.25rem; margin: 1rem 0; }
     .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: .75rem; }
     footer { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--line); font-size: .85rem; color: var(--muted); }
+    .table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
   </style>
 </head>
 <body>
@@ -30,7 +32,7 @@
     <p>Companion static documentation page for <a href="https://github.com/liuyan-wjy/verity-mod-reference">liuyan-wjy/verity-mod-reference</a>. Independent community documentation — no rehosted <code>.jar</code>/<code>.mcaddon</code> packages, no API key collection.</p>
 
     <h2>1. Active Build &amp; Project ID Verification</h2>
-    <table>
+    <div class="table-wrap"><table>
       <thead>
         <tr><th>Edition</th><th>Maintainer / Project ID</th><th>Checked Build</th><th>AI / Bridge Endpoint</th></tr>
       </thead>
@@ -60,7 +62,7 @@
           <td>Script debugger flow (<code>/script debugger connect traye.ddns.net 19144</code>)</td>
         </tr>
       </tbody>
-    </table>
+    </table></div>
 
     <h2>2. Task-Specific Deep Documentation (Trailing-Slash Canonical Guides)</h2>
     <div class="grid">
