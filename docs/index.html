@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Verity Mod Technical Reference — Java 6.0.0 &amp; Bedrock 26.60 Matrix</title>
+  <meta name="description" content="Open-source MIT reference matrix for Minecraft Verity Mod (Java Forge 1.20.1 v6.0.0 and Bedrock 26.60/26.50): port diagnostics, chat/voice triggers, Android Termux bridge, and multilingual docs." />
+  <style>
+    :root { color-scheme: dark; --bg: #0f1613; --card: #17211d; --line: #2c3d35; --text: #eef2e8; --muted: #a8b7ae; --accent: #e4c75b; --ok: #65c9a3; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font: 16px/1.6 system-ui, -apple-system, Segoe UI, sans-serif; background: var(--bg); color: var(--text); }
+    main { max-width: 880px; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
+    h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 .75rem; }
+    h2 { font-size: 1.25rem; margin: 2rem 0 .75rem; border-bottom: 1px solid var(--line); padding-bottom: .35rem; }
+    p, li { color: var(--muted); }
+    a { color: var(--accent); }
+    code { background: #22302a; color: #f6e28b; padding: .1rem .35rem; border-radius: 4px; font-size: .92em; }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: .92rem; }
+    th, td { padding: .6rem .75rem; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+    th { color: var(--ok); text-transform: uppercase; font-size: .78rem; letter-spacing: .04em; }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 1rem 1.25rem; margin: 1rem 0; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: .75rem; }
+    footer { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--line); font-size: .85rem; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <main>
+    <p style="color: var(--ok); font-weight: 700; text-transform: uppercase; font-size: .8rem; margin: 0 0 .5rem;">MIT Open Reference · Last Checked Dec 2026</p>
+    <h1>Minecraft Verity Mod: Technical Build, Port &amp; Chat Reference</h1>
+    <p>Companion static documentation page for <a href="https://github.com/liuyan-wjy/verity-mod-reference">liuyan-wjy/verity-mod-reference</a>. Independent community documentation — no rehosted <code>.jar</code>/<code>.mcaddon</code> packages, no API key collection.</p>
+
+    <h2>1. Active Build &amp; Project ID Verification</h2>
+    <table>
+      <thead>
+        <tr><th>Edition</th><th>Maintainer / Project ID</th><th>Checked Build</th><th>AI / Bridge Endpoint</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Java Edition (Current)</td>
+          <td>VarmiteYT · CurseForge <code>1591438</code></td>
+          <td><code>6.0.0</code> on Forge 1.20.1</td>
+          <td>GroqCloud HTTPS or direct local Ollama (<code>127.0.0.1:11434</code>, no LiteLLM)</td>
+        </tr>
+        <tr>
+          <td>Java Edition (Legacy)</td>
+          <td>VarmiteYT · CurseForge <code>1591438</code></td>
+          <td><code>3.4.1</code> on NeoForge 1.21.1</td>
+          <td>Separate legacy profile only</td>
+        </tr>
+        <tr>
+          <td>Bedrock / PE (Helper Bridge)</td>
+          <td>PnTMC · CurseForge <code>1575941</code></td>
+          <td><code>4.0.0</code> on Bedrock 26.60 / 26.50</td>
+          <td>Local Python/Termux WebSocket helper (<code>/connect 127.0.0.1:3000</code>, port <code>34323</code>)</td>
+        </tr>
+        <tr>
+          <td>Bedrock / PE (Hosted Debugger)</td>
+          <td>Utlover65 · CurseForge <code>1574632</code></td>
+          <td><code>4.24</code> on Bedrock 26.50</td>
+          <td>Script debugger flow (<code>/script debugger connect traye.ddns.net 19144</code>)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>2. Task-Specific Deep Documentation (Trailing-Slash Canonical Guides)</h2>
+    <div class="grid">
+      <div class="card">
+        <strong>Chat &amp; Voice Interaction</strong>
+        <p>Separate Java text/voice keybinds from Bedrock chat triggers, distance rules, and microphone troubleshooting in the <a href="https://veritymod.org/how-to-talk-to-verity/">Verity Mod Chat &amp; Voice Setup Guide</a>.</p>
+      </div>
+      <div class="card">
+        <strong>Android + Termux Bridge</strong>
+        <p>Run PnTMC's Bedrock helper reliably on Android with storage permissions, port <code>34323</code> checks, and clean restarts via the <a href="https://veritymod.org/verity-mod-android-setup/">Verity Mod Android &amp; Termux Guide</a>.</p>
+      </div>
+      <div class="card">
+        <strong>Java vs. Bedrock Architecture</strong>
+        <p>Compare loaders, Beta APIs requirements, dependencies (GeckoLib / YACL v3), and AI backends in <a href="https://veritymod.org/java-vs-bedrock/">Verity Java vs Bedrock Comparison</a>.</p>
+      </div>
+      <div class="card">
+        <strong>Groq 6.0.0 &amp; Exact Error Lookup</strong>
+        <p>Fix the <code>6.0.0</code> default <code>OPENAI</code> provider trap and HTTP <code>401</code>/<code>403</code>/<code>429</code> errors in <a href="https://veritymod.org/groq-api-key-setup/">Groq API Key Setup</a> and <a href="https://veritymod.org/verity-mod-error-messages/">Exact Verity Error Messages</a>.</p>
+      </div>
+      <div class="card">
+        <strong>Safety &amp; Static Package Audits</strong>
+        <p>Verify CurseForge Project IDs and inspect archives read-only before launching: <a href="https://veritymod.org/is-verity-mod-safe/">Is Verity Mod Safe? Verification Guide</a> &amp; <a href="https://veritymod.org/verity-mod-versions/">Versions Compatibility Matrix</a>.</p>
+      </div>
+      <div class="card">
+        <strong>Eaglercraft, Browser &amp; Education Edition</strong>
+        <p>Clarify browser/unblocked and Minecraft Education Edition compatibility myths in <a href="https://veritymod.org/play-verity-online/">Can You Play Verity Mod Online?</a>.</p>
+      </div>
+    </div>
+
+    <h2>3. Multilingual Community Guides (PT-BR &amp; ZH-CN)</h2>
+    <ul>
+      <li><strong>Português (Brasil):</strong> <a href="https://veritymod.org/pt-br/verity-mod/">Guia Verity Mod em Português (Java 6.0.0 e Bedrock/PE)</a> — download seguro, comparação de projetos e configuração de IA.</li>
+      <li><strong>简体中文 — Groq 免费 Key 配置：</strong> <a href="https://veritymod.org/zh/groq-api-key/">Verity 模组 6.0.0 Groq API Key 中文配置与 401/429 排障</a></li>
+      <li><strong>简体中文 — 基岩版 / 手机版安装：</strong> <a href="https://veritymod.org/zh/bedrock-edition/">我的世界基岩版 Verity 模组安装与 Termux 联调指南</a></li>
+      <li><strong>简体中文 — 无响应与报错诊断：</strong> <a href="https://veritymod.org/zh/not-working/">Verity 模组三个点/不说话/崩溃中文排查清单</a></li>
+      <li><strong>简体中文总览：</strong> <a href="https://veritymod.org/zh/verity-mod/">Verity 模组简体中文总指南</a></li>
+    </ul>
+
+    <footer>
+      Published under MIT via GitHub Pages from <a href="https://github.com/liuyan-wjy/verity-mod-reference">verity-mod-reference</a>. Companion static inspector: <a href="https://github.com/liuyan-wjy/verity-mod-static-inspector">verity-mod-static-inspector</a>.
+    </footer>
+  </main>
+</body>
+</html>
